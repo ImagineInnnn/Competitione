@@ -46,7 +46,6 @@ class Discriminator(ConvLayers):
     def forward(self, x):
         x = super().forward(x)
         x = self._last_conv(x)
-#        x = self._fc( x.view((x.shape[0], -1)) )
         x = torch.sigmoid(x)
         return x
 
