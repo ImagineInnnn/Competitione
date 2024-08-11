@@ -48,21 +48,6 @@ class Discriminator(ConvLayers):
         x = torch.sigmoid(x)
         return x
 
-from torch.utils.data import Dataset
-from PIL import Image
-class ImageFolder(Dataset):
-    def __init__(self, data_path, transform=None, ext=".png"):
-        self._images = [pj(data_path,f) for f in os.listdir(data_path) \
-                if f.endswith(ext)]
-        self._transform = tv.transforms.ToTensor() if transform == None \
-                else transform
-
-    def __getitem__(self, index):
-        return self._transform( Image.open(self._images[index]) ), -1
-
-    def __len__(self):
-        return len(self._images)
-
 def get_loader(cfg):
     train_transform = tv.transforms.Compose([
         tv.transforms.RandomHorizontalFlip(),
